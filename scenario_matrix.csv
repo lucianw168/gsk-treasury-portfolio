@@ -1,0 +1,15 @@
+scenario_id,scenario_name,type,short_rate_shock_bp,long_rate_shock_bp,ig_spread_shock_bp,liquidity_draw_pct,probability_weight,mandatory
+S1,Base case (carry),optimizer,0,0,0,0,0.30,yes
+S2,Parallel rates +50bp,optimizer,50,50,0,0,0.10,yes
+S3,Parallel rates +100bp,optimizer/stress,100,100,0,0,0.10,yes
+S4,Parallel rates -50bp,optimizer,-50,-50,0,0,0.10,yes
+S5,Parallel rates -100bp,optimizer/stress,-100,-100,0,0,0.05,yes
+S6,Bear steepener,optimizer/stress,50,100,25,0,0.10,yes
+S7,Credit stress,optimizer/stress,0,25,100,0,0.10,yes
+S8,Combined adverse,optimizer/stress,75,100,100,0,0.15,yes
+ST-01,Parallel rates +100bp (stress),stress_only,100,100,0,0,,yes
+ST-02,Parallel rates -100bp (stress),stress_only,-100,-100,0,0,,yes
+ST-03,Bear steepener (stress),stress_only,50,100,25,0,,yes
+ST-04,IG spread +100bp (stress),stress_only,0,0,100,0,,yes
+ST-05,Combined adverse treasury,stress_only,75,75,100,10,,yes
+ST-06,Downgrade / fallen angel,stress_only,0,0,150(BBB only),0,,optional

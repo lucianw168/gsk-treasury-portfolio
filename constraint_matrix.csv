@@ -1,0 +1,32 @@
+constraint_id,category,description,parameter,limit_type,lower_bound,upper_bound,business_rationale
+PL-01,Portfolio-Level,Long-only — no short positions,Short exposure,Hard,0%,0%,Treasury portfolios exist to preserve capital not to express directional views. Short positions introduce unlimited loss potential.
+PL-02,Portfolio-Level,No leverage,Leverage ratio,Hard,1.0x,1.0x,Leverage amplifies downside risk and may trigger rating agency concerns inconsistent with GSK A2/A target.
+PL-03,Portfolio-Level,No derivatives for return enhancement,Derivative notional for return,Hard,0,0,Derivative complexity and counterparty risk are inappropriate for a treasury portfolio focused on capital preservation.
+PL-04,Portfolio-Level,Unhedged FX exposure prohibited,Non-GBP unhedged exposure,Hard,0%,0%,GSK reports in GBP. Unhedged FX introduces mark-to-market volatility unrelated to core objective.
+PL-05,Portfolio-Level,Portfolio modified duration,Modified duration,Target/Hard,1.0,1.75,Target 1.0-1.5 reflects humped OIS curve with peak carry at 1-3Y. Hard max 1.75 caps duration risk.
+PL-06,Portfolio-Level,Weighted average maturity cap,WAM (years),Hard,,2.5,Ensures alignment with GSK operational cash cycle and M&A optionality. WAM below 2.5Y supports natural roll-off.
+PL-07,Portfolio-Level,No >5Y residual maturity exposure,>5Y residual maturity %,Hard,0%,0%,Long-dated term premium not compensated by current OIS curve (5Y-1Y spread -2.5bp). Inconsistent with treasury mandate.
+PL-08,Portfolio-Level,Weighted average credit rating floor,WAC rating (S&P equivalent),Hard,A,,Aligns with GSK own A2/A target credit profile. Portfolio must not hold lower quality than company rating objective.
+PL-09,Portfolio-Level,No below-BBB+ exposure,Below BBB+ exposure,Hard,0%,0%,Sub-investment-grade introduces cliff risk and illiquidity. Zero tolerance is standard for corporate treasury.
+PL-10,Portfolio-Level,BBB-rated exposure cap,BBB category exposure,Hard,,7.5%,Permits selective BBB for carry but caps to prevent WAC rating deteriorating below A.
+PL-11,Portfolio-Level,Non-government credit cap,Non-sovereign/supra exposure,Hard,,30%,Ensures portfolio remains predominantly sovereign/supranational quality. Caps corporate credit and spread risk.
+PL-12,Portfolio-Level,Enhanced/ESG bucket cap,Enhanced/ESG allocation,Hard,,20%,ESG and enhanced-yield serve narrative and marginal carry. Cap prevents domination of portfolio risk.
+PL-13,Portfolio-Level,Fixed-rate exposure band,Fixed-rate allocation,Soft,55%,70%,Locks in elevated 1-3Y yields (OIS 4.23-4.33%) ahead of potential easing. Upper bound prevents overcommitment.
+PL-14,Portfolio-Level,Floating-rate exposure band,Floating-rate allocation,Soft,30%,45%,Maintains repricing flexibility via MMFs and FRNs. Natural hedge if BoE continues tightening.
+LQ-01,Liquidity,T+1 liquid assets floor,T+1 realisable %,Hard,35%,,Ensures portfolio can meet unexpected cash calls within one business day. Aligns with daily cash sweeping.
+LQ-02,Liquidity,7-day liquid assets floor,7-day realisable %,Hard,50%,,Provides buffer for planned near-term disbursements including operational funding and dividend pre-positioning.
+LQ-03,Liquidity,30-day liquid assets floor,30-day realisable %,Hard,80%,,Ensures near-total availability within one month consistent with GSK three-month availability policy.
+LQ-04,Liquidity,Short-maturity floor,Residual maturity ≤3M %,Hard,35%,,Guarantees natural cash generation through maturity roll-off reducing reliance on secondary market sales.
+CC-01,Concentration,Single corporate issuer limit,Single corporate issuer %,Hard,,5%,Prevents idiosyncratic credit events from causing material losses. Consistent with GSK counterparty limits.
+CC-02,Concentration,Single banking group limit,Single banking group %,Hard,,5%,Banks are counterparties and issuers. Concentrated exposure creates correlated risk across deposits MMFs and bonds.
+CC-03,Concentration,Single MMF provider limit,Single MMF provider %,Hard,,12%,MMFs are operationally critical. Higher limit reflects diversified underlying portfolios and LVNAV/CNAV protections.
+CC-04,Concentration,Single non-UK sovereign/supranational limit; UK sovereign exempt,Non-UK sovereign/supra %,Hard,,15%,UK sovereign exempt — GBP treasury portfolio naturally holds substantial gilts. Non-UK sovereigns and supranationals capped at 15%.
+CC-05,Concentration,Sector exposure limit,Single sector % (ex-sovereign),Hard,,15%,Prevents sectoral concentration in corporate and enhanced buckets. Ensures credit diversification.
+CC-06,Concentration,Top 5 non-sovereign aggregate limit,Top 5 non-sovereign combined %,Hard,,20%,Aggregate cap on credit concentration. Combined exposure to top names must be controlled.
+AE-01,Asset Eligibility,No subordinated instruments,Subordinated exposure,Hard,0%,0%,Subordinated debt carries loss-absorption risk in issuer stress. Incompatible with treasury mandate.
+AE-02,Asset Eligibility,No callable or perpetual instruments,Callable/perpetual exposure,Hard,0%,0%,Callable bonds create reinvestment risk and duration uncertainty. Perpetuals have no maturity anchor.
+AE-03,Asset Eligibility,No private placements or unpriced positions,Private/unpriced exposure,Hard,0%,0%,Treasury assets must be independently verifiable and tradeable. Private instruments lack transparent pricing.
+AE-04,Asset Eligibility,No non-GBP instruments,Non-GBP instrument exposure,Hard,0%,0%,Portfolio prohibits all FX exposure. Even hedged FX bonds introduce basis risk and operational complexity.
+SAA-LIQ,Strategic Allocation,Liquidity bucket,Liquidity allocation %,Target,35%,55%,Strategic centre 45% with permitted range 40-50%. Hard floor 35% and ceiling 55%.
+SAA-COR,Strategic Allocation,Core Reserve bucket,Core Reserve allocation %,Target,30%,50%,Strategic centre 40% with permitted range 35-45%. Hard floor 30% and ceiling 50%.
+SAA-ENH,Strategic Allocation,Enhanced/ESG bucket,Enhanced/ESG allocation %,Target,5%,25%,Strategic centre 15% with permitted range 10-20%. Hard floor 5% and ceiling 25%.

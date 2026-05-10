@@ -1,0 +1,52 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# R
+.Rhistory
+.RData
+.Ruserdata
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS lock / temp files
+.~lock.*
+*.tmp
+*.bak
+
+# Working / scratch files (not part of the deliverable)
+unpacked/
+patch_report.py
+patch_report_v2.py
+create_report.js
+appendix_e_code.tex
+
+# Duplicate / intermediate report artefacts
+GSK_Treasury_Portfolio_Board_Report_v2.docx
+GSK_Treasury_Portfolio_Board_Report_v2.pdf
+lu46nsvh.tmp
+
+# Excluded reference materials (third-party / not redistributable)
+Corp.pdf
+IFTE0005 Group Project.pdf
+
+# Internal team document (Chinese workflow handover — kept locally only)
+项目流程说明.docx

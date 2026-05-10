@@ -1,0 +1,27 @@
+asset_id,bucket,name,isin,issuer,currency,coupon_type,coupon_rate,maturity_date,ttm_years,ytm_pct,mod_duration,rating_moodys,rating_sp,rating_fitch,issue_size_gbp_m,sector,esg_label,liquidity_settlement,why_included,why_could_be_excluded
+L1,Liquidity,BlackRock ICS Sterling Liquidity Fund,IE00B43FT809,BlackRock,GBP,Floating (daily),N/A,Daily,0.00,3.72,0.02,Aaa-mf,AAAm,,,"MMF",,,T+0,Largest sterling LVNAV MMF; instant liquidity,Provider concentration if overweight
+L2,Liquidity,HSBC Sterling Liquidity Fund,IE0007966447,HSBC GAM,GBP,Floating (daily),N/A,Daily,0.00,3.72,0.02,Aaa-mf,AAAm,,,"MMF",,,T+0,GSK existing banking relationship; AAA,Slightly smaller AUM
+L3,Liquidity,GS Sterling Liquid Reserves Fund,IE0006948016,GSAM,GBP,Floating (daily),N/A,Daily,0.00,3.72,0.02,,AAAm,,,"MMF",,,T+0,Third AAA provider for diversification,Less natural banking relationship
+L4,Liquidity,UK T-bill 1M,GB00B-series,HM Treasury,GBP,Zero (discount),0.00,Apr-2026,0.08,3.83,0.08,Aa3,AA,AA-,1000,Sovereign,,,T+1,Highest-quality short asset; near-zero duration,Yield below OIS; ISIN rotates
+L5,Liquidity,UK T-bill 3M,GB00B-series,HM Treasury,GBP,Zero (discount),0.00,Jun-2026,0.25,3.82,0.25,Aa3,AA,AA-,1000,Sovereign,,,T+1,Natural 3M roll-off for LQ-04,Slightly below 6M T-bill yield
+L6,Liquidity,UK T-bill 6M,GB00B-series,HM Treasury,GBP,Zero (discount),0.00,Sep-2026,0.49,4.03,0.49,Aa3,AA,AA-,500,Sovereign,,,T+1,Best carry in T-bill range,Longer than 3M
+L7,Liquidity,0.375% Treasury Gilt 2026,GB00BNNGP668,HM Treasury,GBP,Fixed,0.375,2026-10-22,0.58,4.13,0.58,Aa3,AA,AA-,32900,Sovereign,,,T+1,Large benchmark issue; natural roll-off,Low coupon trades below par
+L8,Liquidity,4.125% Treasury Gilt 2027,GB00BL6C7720,HM Treasury,GBP,Fixed,4.125,2027-01-29,0.83,4.49,0.83,Aa3,AA,AA-,,Sovereign,,,T+1,Highest carry in liquidity bucket,10M maturity approaches Core
+C1,Core,3.75% Treasury Gilt 2027,GB00BPSNB460,HM Treasury,GBP,Fixed,3.750,2027-07-22,1.34,4.52,1.27,Aa3,AA,AA-,,Sovereign,,,T+1,On-the-run short benchmark; 1-2Y sweet spot,—
+C2,Core,4.25% Treasury Gilt 2027,GB00B16NNR78,HM Treasury,GBP,Fixed,4.250,2027-12-07,1.72,4.53,1.64,Aa3,AA,AA-,,Sovereign,,,T+1,High coupon; strong carry,Slightly higher duration
+C3,Core,0.125% Treasury Gilt 2028,GB00BMBL1G81,HM Treasury,GBP,Fixed,0.125,2028-01-31,1.87,4.42,1.86,Aa3,AA,AA-,,Sovereign,,,T+1,Extends into 2Y zone,Low coupon = more duration per £
+C4,Core,4.5% Treasury Gilt 2028,GB00BMF9LG83,HM Treasury,GBP,Fixed,4.500,2028-09-07,2.47,4.60,2.33,Aa3,AA,AA-,,Sovereign,,,T+1,Highest gilt yield in universe,Dmod 2.33 pushes portfolio duration
+C5,Core,4.125% Treasury Gilt 2029,GB00BQC82B83,HM Treasury,GBP,Fixed,4.125,2029-07-22,3.34,4.59,3.06,Aa3,AA,AA-,,Sovereign,,,T+1,Extends range to 3Y+ for yield lock-in,Dmod 3.06 highest in universe; use sparingly
+C6,Core,EIB 0.75% 2027,XS2110832040,European Investment Bank,GBP,Fixed,0.750,2027-07-22,1.34,4.30,1.28,Aaa,AAA,AAA,1500,Supranational,,,T+2,AAA diversification from UK sovereign,Yield below gilt at same tenor
+C7,Core,KfW 3.75% 2027,XS2584128263,KfW,GBP,Fixed,3.750,2027-07-30,1.36,4.30,1.32,Aaa,AAA,AAA,,Agency,,,T+2,German govt-backed; high coupon; AAA,Yield below gilt
+C8,Core,KfW 4.375% 2028,XS2975081303,KfW,GBP,Fixed,4.375,2028-01-31,1.87,4.33,1.80,Aaa,AAA,AAA,,Agency,,,T+2,Extends AAA exposure to 2Y,Moderate duration
+C9,Core,IBRD 0.625% 2028 (SDB),XS2365061931,World Bank (IBRD),GBP,Fixed,0.625,2028-07-14,2.32,4.33,2.26,Aaa,AAA,AAA,,Supranational,SDB,,T+2,AAA + Sustainable Development Bond label,Deep discount; higher duration
+C10,Core,ADB 5.125% 2028,XS2672278889,Asian Development Bank,GBP,Fixed,5.125,2028-10-24,2.60,4.38,2.39,Aaa,AAA,AAA,,Supranational,,,T+2,Highest-coupon AAA; MDB diversification,Longest supranational
+C11,Core,Network Rail 1.75% 2027,XS0307538016,Network Rail Infra Finance,GBP,Fixed,1.750,2027-11-22,1.68,4.35,1.63,Aa3,AA-,,,Quasi-sovereign,,,T+2,UK govt-guaranteed quasi-sovereign,Spread to gilts minimal
+E1,Enhanced,Unilever 2.125% 2028,XS2450201046,Unilever,GBP,Fixed,2.125,2028-02-28,1.94,4.48,1.85,A1,A+,,,Consumer Staples,,,T+2-3,A+ defensive FMCG; ~15bp spread,NL/UK dual structure
+E2,Enhanced,Nat Grid ET 1.125% 2028,XS2200513153,National Grid Elec Transmission,GBP,Fixed,1.125,2028-07-07,2.30,4.58,2.23,A3,A-,,,Utilities,,,T+2-3,Regulated utility; stable cash flows,A- is floor rating
+E3,Enhanced,EXCLUDED RUN 1 — Santander UK Covered Bond ~2027,XS2115145406,Santander UK (CB),GBP,Fixed,5.530,~2027 (est.),1.00,4.43,0.97,,,,1000,Financials (Covered),,,T+1-2,AAA covered bond; short duration,"EXCLUDED RUN 1. Maturity unconfirmed. Verify via Bloomberg/LSE before including."
+E4,ESG,IBRD SDB 0.25% 2027,XS2236022153,World Bank (IBRD),GBP,Fixed,0.250,2027-09-15,1.49,4.30,1.48,Aaa,AAA,AAA,1250,Supranational,SDB,,T+2,Dual-use AAA + ESG label,Yield below gilts; dual-count with Core
+E5,ESG,IBRD SDB 0.625% 2028,XS2365061931,World Bank (IBRD),GBP,Fixed,0.625,2028-07-14,2.32,4.33,2.26,Aaa,AAA,AAA,,Supranational,SDB,,T+2,Extends ESG to 2Y; same as C9,Dual-count with C9
+E6,ESG,SSE Green 1.50% 2028,XS2321663473,SSE / SHET plc,GBP,Fixed,1.500,2028-03-24,2.01,4.58,1.93,A3,A-,,,Utilities — Renewables,Green,,T+2-3,Genuine green bond; A- rated,£250m smaller issue
+E7,ESG,EXCLUDED — Orsted Green 2.125% 2027,XS1997070781,Orsted A/S,GBP,Fixed,2.125,2027-05-17,1.16,,,,BBB+,,,Utilities — Wind,Green,,,"EXCLUDED Phase 3. Only BBB+ in pool; fallen-angel risk; ESG served by IBRD SDBs + SSE",

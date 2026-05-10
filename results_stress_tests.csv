@@ -1,0 +1,7 @@
+scenario_id,scenario_name,portfolio_mtm_change_pct,all_constraints_pass,post_stress_carry_pct,post_stress_duration,post_stress_wam
+ST-01,Parallel rates +100bp (stress),-0.9990,True,4.1716,0.9991,1.0319
+ST-02,Parallel rates -100bp (stress),0.9992,True,4.1716,0.9991,1.0319
+ST-03,Bear steepener (stress),-0.6116,True,4.1716,0.9991,1.0319
+ST-04,IG spread +100bp (stress),-0.0436,True,4.1716,0.9991,1.0319
+ST-05,Combined adverse treasury,-0.7929,False,4.2202,1.1028,1.1411
+ST-06,Downgrade / fallen angel,-0.0000,True,4.1716,0.9991,1.0319

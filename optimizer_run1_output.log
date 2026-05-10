@@ -1,0 +1,688 @@
+================================================================================
+SECTION 1: DATA LOADING
+================================================================================
+  [DEDUP] Dropping E5 (IBRD SDB 0.625% 2028) — same ISIN as C9
+Active assets after exclusion and dedup: 23
+  [ 0] L1     BlackRock ICS Sterling Liquidity Fund
+  [ 1] L2     HSBC Sterling Liquidity Fund
+  [ 2] L3     GS Sterling Liquid Reserves Fund
+  [ 3] L4     UK T-bill 1M
+  [ 4] L5     UK T-bill 3M
+  [ 5] L6     UK T-bill 6M
+  [ 6] L7     0.375% Treasury Gilt 2026
+  [ 7] L8     4.125% Treasury Gilt 2027
+  [ 8] C1     3.75% Treasury Gilt 2027
+  [ 9] C2     4.25% Treasury Gilt 2027
+  [10] C3     0.125% Treasury Gilt 2028
+  [11] C4     4.5% Treasury Gilt 2028
+  [12] C5     4.125% Treasury Gilt 2029
+  [13] C6     EIB 0.75% 2027
+  [14] C7     KfW 3.75% 2027
+  [15] C8     KfW 4.375% 2028
+  [16] C9     IBRD 0.625% 2028 (SDB)
+  [17] C10    ADB 5.125% 2028
+  [18] C11    Network Rail 1.75% 2027
+  [19] E1     Unilever 2.125% 2028
+  [20] E2     Nat Grid ET 1.125% 2028
+  [21] E4     IBRD SDB 0.25% 2027
+  [22] E6     SSE Green 1.50% 2028
+
+Optimizer scenarios: 8
+  S1     Base case (carry)                         p=0.30
+  S2     Parallel rates +50bp                      p=0.10
+  S3     Parallel rates +100bp                     p=0.10
+  S4     Parallel rates -50bp                      p=0.10
+  S5     Parallel rates -100bp                     p=0.05
+  S6     Bear steepener                            p=0.10
+  S7     Credit stress                             p=0.10
+  S8     Combined adverse                          p=0.15
+Stress-test scenarios: 6
+  ST-01   Parallel rates +100bp (stress)
+  ST-02   Parallel rates -100bp (stress)
+  ST-03   Bear steepener (stress)
+  ST-04   IG spread +100bp (stress)
+  ST-05   Combined adverse treasury
+  ST-06   Downgrade / fallen angel
+
+================================================================================
+SECTION 2: ASSET CLASSIFICATION
+================================================================================
+
+Classification summary:
+  Sovereign (UK):     10
+  Supranational/Agency: 7
+  Corporate:          3
+  MMF:                3
+  Fixed coupon:       20
+  Floating coupon:    3
+  Liquidity bucket:   8
+  Core bucket:        11
+  Enhanced/ESG bucket: 4
+  BBB-rated:          0
+
+================================================================================
+SECTION 3: RETURN INPUTS
+================================================================================
+
+ID    Name                                      Carry%   Roll%     EL%  TotRet%
+--------------------------------------------------------------------------------
+L1    BlackRock ICS Sterling Liquidity Fund      3.720  0.0000  0.0000   3.7200
+L2    HSBC Sterling Liquidity Fund               3.720  0.0000  0.0000   3.7200
+L3    GS Sterling Liquid Reserves Fund           3.720  0.0000  0.0000   3.7200
+L4    UK T-bill 1M                               3.830  0.0000  0.0000   3.8300
+L5    UK T-bill 3M                               3.820  0.0000  0.0000   3.8200
+L6    UK T-bill 6M                               4.030  0.0000  0.0000   4.0300
+L7    0.375% Treasury Gilt 2026                  4.130  0.0116  0.0000   4.1416
+L8    4.125% Treasury Gilt 2027                  4.490  0.0166  0.0000   4.5066
+C1    3.75% Treasury Gilt 2027                   4.520  0.0254  0.0000   4.5454
+C2    4.25% Treasury Gilt 2027                   4.530  0.0328  0.0000   4.5628
+C3    0.125% Treasury Gilt 2028                  4.420  0.0372  0.0000   4.4572
+C4    4.5% Treasury Gilt 2028                    4.600  0.0466  0.0000   4.6466
+C5    4.125% Treasury Gilt 2029                  4.590  0.0612  0.0000   4.6512
+C6    EIB 0.75% 2027                             4.300  0.0256  0.0000   4.3256
+C7    KfW 3.75% 2027                             4.300  0.0264  0.0000   4.3264
+C8    KfW 4.375% 2028                            4.330  0.0360  0.0000   4.3660
+C9    IBRD 0.625% 2028 (SDB)                     4.330  0.0452  0.0000   4.3752
+C10   ADB 5.125% 2028                            4.380  0.0478  0.0000   4.4278
+C11   Network Rail 1.75% 2027                    4.350  0.0326  0.0000   4.3826
+E1    Unilever 2.125% 2028                       4.480  0.0370  0.0200   4.4970
+E2    Nat Grid ET 1.125% 2028                    4.580  0.0446  0.0200   4.6046
+E4    IBRD SDB 0.25% 2027                        4.300  0.0296  0.0000   4.3296
+E6    SSE Green 1.50% 2028                       4.580  0.0386  0.0200   4.5986
+
+================================================================================
+SECTION 4: SCENARIO LOSS MATRIX
+================================================================================
+
+Optimizer loss matrix shape: (8, 23)
+Probability weights (normalised): [0.3  0.1  0.1  0.1  0.05 0.1  0.1  0.15]
+
+Loss matrix sample (first 3 scenarios x first 5 assets):
+[[-1.8345 -1.8345 -1.8345 -1.8888 -1.8838]
+ [-1.8245 -1.8245 -1.8245 -1.8488 -1.7588]
+ [-1.8145 -1.8145 -1.8145 -1.8088 -1.6338]] (% terms)
+
+================================================================================
+SECTION 5: CVaR OPTIMISATION (PRIMARY)
+================================================================================
+
+Solving CVaR optimisation ...
+  Solver ECOS failed: The solver ECOS is not installed.
+  Solver SCS => status: optimal, obj = 0.030624
+
+  CVaR (95%) = -1.0582%
+  VaR (95%) (alpha) = -1.0582%
+  Portfolio carry = 4.1716%
+  Portfolio duration = 0.9991
+  Portfolio WAM = 1.0319
+
+  Optimal weights (CVaR):
+    E4    IBRD SDB 0.25% 2027                             10.000%
+    L4    UK T-bill 1M                                     7.792%
+    L8    4.125% Treasury Gilt 2027                        7.530%
+    L5    UK T-bill 3M                                     7.208%
+    L3    GS Sterling Liquid Reserves Fund                 6.667%
+    L1    BlackRock ICS Sterling Liquidity Fund            6.667%
+    L2    HSBC Sterling Liquidity Fund                     6.667%
+    C1    3.75% Treasury Gilt 2027                         6.644%
+    C2    4.25% Treasury Gilt 2027                         5.750%
+    C4    4.5% Treasury Gilt 2028                          4.695%
+    C6    EIB 0.75% 2027                                   3.906%
+    C7    KfW 3.75% 2027                                   3.800%
+    C3    0.125% Treasury Gilt 2028                        3.789%
+    L7    0.375% Treasury Gilt 2026                        3.770%
+    C11   Network Rail 1.75% 2027                          3.558%
+    C8    KfW 4.375% 2028                                  2.836%
+    L6    UK T-bill 6M                                     2.781%
+    C5    4.125% Treasury Gilt 2029                        2.563%
+    C10   ADB 5.125% 2028                                  1.812%
+    C9    IBRD 0.625% 2028 (SDB)                           1.566%
+
+================================================================================
+SECTION 6: MinVar BENCHMARK
+================================================================================
+
+Solving MinVar benchmark ...
+  Solver ECOS failed: The solver ECOS is not installed.
+  Solver SCS => status: optimal, obj = 0.00031521
+
+  MinVar weights:
+    L5    UK T-bill 3M                                    42.498%
+    C9    IBRD 0.625% 2028 (SDB)                          15.008%
+    C10   ADB 5.125% 2028                                 15.002%
+    E1    Unilever 2.125% 2028                             5.000%
+    E2    Nat Grid ET 1.125% 2028                          5.000%
+    E6    SSE Green 1.50% 2028                             5.000%
+    C8    KfW 4.375% 2028                                  4.971%
+    L3    GS Sterling Liquid Reserves Fund                 2.500%
+    L2    HSBC Sterling Liquidity Fund                     2.500%
+    L1    BlackRock ICS Sterling Liquidity Fund            2.500%
+    C6    EIB 0.75% 2027                                   0.003%
+    C4    4.5% Treasury Gilt 2028                          0.002%
+    C3    0.125% Treasury Gilt 2028                        0.002%
+    C2    4.25% Treasury Gilt 2027                         0.002%
+    C1    3.75% Treasury Gilt 2027                         0.002%
+    C5    4.125% Treasury Gilt 2029                        0.002%
+    C11   Network Rail 1.75% 2027                          0.002%
+    C7    KfW 3.75% 2027                                   0.002%
+    L8    4.125% Treasury Gilt 2027                        0.001%
+
+================================================================================
+SECTION 7: RESULTS COMPARISON
+================================================================================
+
+Metric                                  CVaR Portfolio   MinVar Portfolio
+-------------------------------------------------------------------------
+Portfolio Carry (%)                             4.172%             4.108%
+Portfolio Duration                              0.9991             1.1958
+Portfolio WAM (Y)                               1.0319             1.2503
+Wtd Avg Rating (numeric)                        2.1572             2.6503
+Wtd Avg Rating (letter)                            AA+                 AA
+CVaR 95% (%)                                  -1.0582%           -0.6604%
+VaR 95% (%)                                   -1.0582%           -0.6604%
+Fixed / Floating split                 80.0/20.0%       92.5/7.5%
+Liq / Core / Enh split              49.1/40.9/10.0%    50.0/35.0/15.0%
+T+1 Liquidity (%)                               72.52%             50.01%
+
+  Top 5 Holdings (CVaR):  E4 (10.0%)  L4 (7.8%)  L8 (7.5%)  L5 (7.2%)  L3 (6.7%)  
+  Top 5 Holdings (MinVar): L5 (42.5%)  C9 (15.0%)  C10 (15.0%)  E1 (5.0%)  E2 (5.0%) 
+
+  NOTE — PL-13/PL-14 Structural Finding:
+    Fixed-rate allocation: CVaR 80.0% | MinVar 92.5%
+    Floating-rate allocation: CVaR 20.0% | MinVar 7.5%
+    PL-13 soft band (fixed): 55%–70%  |  PL-14 soft band (float): 30%–45%
+    The 30–45% floating band is STRUCTURALLY UNACHIEVABLE in this universe.
+    Only 3 MMFs carry floating coupons (each ≤12% by CC-03).
+    T-bills and short gilts have fixed/zero coupons even though they behave like
+    cash-equivalent instruments. Maximum achievable floating = ~36% (3 × 12%).
+    Actual allocation driven by L2 penalty and bucket constraints to ~20%.
+    RECOMMENDATION: Reclassify T-bills and ≤6M gilts as 'quasi-floating' for
+    PL-13/PL-14 purposes, or formally document this as an accepted deviation.
+
+================================================================================
+SECTION 8: STRESS TESTING
+================================================================================
+
+======================================================================
+STRESS TEST: ST-01 — Parallel rates +100bp (stress)
+======================================================================
+
+  Layer 1 — Asset-Level MtM Impact:
+  ID    Name                                      Weight%     MtM%  Contrib%
+  ------------------------------------------------------------------------
+  E4    IBRD SDB 0.25% 2027                        10.000  -1.4799  -0.14799
+  C4    4.5% Treasury Gilt 2028                     4.695  -2.3297  -0.10937
+  C2    4.25% Treasury Gilt 2027                    5.750  -1.6399  -0.09429
+  C1    3.75% Treasury Gilt 2027                    6.644  -1.2699  -0.08437
+  C5    4.125% Treasury Gilt 2029                   2.563  -3.0595  -0.07841
+  C3    0.125% Treasury Gilt 2028                   3.789  -1.8598  -0.07047
+  L8    4.125% Treasury Gilt 2027                   7.530  -0.8300  -0.06250
+  C11   Network Rail 1.75% 2027                     3.558  -1.6299  -0.05800
+  C8    KfW 4.375% 2028                             2.836  -1.7998  -0.05104
+  C7    KfW 3.75% 2027                              3.800  -1.3199  -0.05016
+  C6    EIB 0.75% 2027                              3.906  -1.2799  -0.04999
+  C10   ADB 5.125% 2028                             1.812  -2.3897  -0.04330
+  C9    IBRD 0.625% 2028 (SDB)                      1.566  -2.2597  -0.03539
+  L7    0.375% Treasury Gilt 2026                   3.770  -0.5800  -0.02186
+  L5    UK T-bill 3M                                7.208  -0.2500  -0.01802
+  L6    UK T-bill 6M                                2.781  -0.4900  -0.01363
+  L4    UK T-bill 1M                                7.792  -0.0800  -0.00623
+  L3    GS Sterling Liquid Reserves Fund            6.667  -0.0200  -0.00133
+  L1    BlackRock ICS Sterling Liquidity Fund       6.667  -0.0200  -0.00133
+  L2    HSBC Sterling Liquidity Fund                6.667  -0.0200  -0.00133
+
+  Layer 2 — Bucket-Level Aggregation:
+  Bucket                Weight%  Bucket MtM%   Contrib%
+  ----------------------------------------------------
+  Liquidity               49.08      -0.2572   -0.12624
+  Core                    40.92      -1.7713   -0.72480
+  Enhanced/ESG            10.00      -1.4799   -0.14799
+
+  Layer 3 — Portfolio Total:
+  Total portfolio MtM change: -0.9990%
+
+  Constraint Compliance (post-stress):
+  Constraint                                 Value        Limit   Status
+  ----------------------------------------------------------------------
+  Carry >= 4%                               4.172%      >=4.00%     PASS
+  Duration <= 1.75                          0.9991       <=1.75     PASS
+  WAM <= 2.5Y                               1.0319       <=2.50     PASS
+  WAC <= 6 (A)                              2.1572       <=6.00     PASS
+  BBB <= 7.5%                                0.00%      <=7.50%     PASS
+  Non-govt credit <= 30%                     0.00%     <=30.00%     PASS
+  Enhanced/ESG <= 20%                       10.00%     <=20.00%     PASS
+  T+1 liquid >= 35%                         72.52%     >=35.00%     PASS
+  7-day liquid >= 50%                      100.00%     >=50.00%     PASS
+  <=3M maturity >= 35%                      35.00%     >=35.00%     PASS
+  Liquidity bucket 40-50%                   49.08%       40-50%     PASS
+  Core bucket 35-45%                        40.92%       35-45%     PASS
+  Enhanced/ESG bucket 10-20%                10.00%       10-20%     PASS
+  CC-01 Unilever <= 5%                       0.00%      <=5.00%     PASS
+  CC-01 National Grid Elec T <= 5%           0.00%      <=5.00%     PASS
+  CC-01 SSE / SHET plc <= 5%                 0.00%      <=5.00%     PASS
+  CC-03 BlackRock <= 12%                     6.67%     <=12.00%     PASS
+  CC-03 HSBC GAM <= 12%                      6.67%     <=12.00%     PASS
+  CC-03 GSAM <= 12%                          6.67%     <=12.00%     PASS
+  CC-04 European Investment  <= 15%          3.91%     <=15.00%     PASS
+  CC-04 KfW <= 15%                           6.64%     <=15.00%     PASS
+  CC-04 World Bank (IBRD) <= 15%            11.57%     <=15.00%     PASS
+  CC-04 Asian Development Ba <= 15%          1.81%     <=15.00%     PASS
+  CC-04 Network Rail Infra F <= 15%          3.56%     <=15.00%     PASS
+  CC-05 Consumer Staples <= 15%              0.00%     <=15.00%     PASS
+  CC-05 Utilities <= 15%                     0.00%     <=15.00%     PASS
+  CC-05 Utilities — Renewabl <= 15%          0.00%     <=15.00%     PASS
+  CC-06 Top5 non-sov <= 20%                 20.00%     <=20.00%     PASS
+
+  >> Under Parallel rates +100bp (stress), the portfolio DOES remain within all mandatory constraints.
+
+======================================================================
+STRESS TEST: ST-02 — Parallel rates -100bp (stress)
+======================================================================
+
+  Layer 1 — Asset-Level MtM Impact:
+  ID    Name                                      Weight%     MtM%  Contrib%
+  ------------------------------------------------------------------------
+  E4    IBRD SDB 0.25% 2027                        10.000   1.4801   0.14801
+  C4    4.5% Treasury Gilt 2028                     4.695   2.3303   0.10940
+  C2    4.25% Treasury Gilt 2027                    5.750   1.6401   0.09431
+  C1    3.75% Treasury Gilt 2027                    6.644   1.2701   0.08439
+  C5    4.125% Treasury Gilt 2029                   2.563   3.0605   0.07844
+  C3    0.125% Treasury Gilt 2028                   3.789   1.8602   0.07049
+  L8    4.125% Treasury Gilt 2027                   7.530   0.8300   0.06250
+  C11   Network Rail 1.75% 2027                     3.558   1.6301   0.05801
+  C8    KfW 4.375% 2028                             2.836   1.8002   0.05105
+  C7    KfW 3.75% 2027                              3.800   1.3201   0.05017
+  C6    EIB 0.75% 2027                              3.906   1.2801   0.05000
+  C10   ADB 5.125% 2028                             1.812   2.3903   0.04331
+  C9    IBRD 0.625% 2028 (SDB)                      1.566   2.2603   0.03539
+  L7    0.375% Treasury Gilt 2026                   3.770   0.5800   0.02187
+  L5    UK T-bill 3M                                7.208   0.2500   0.01802
+  L6    UK T-bill 6M                                2.781   0.4900   0.01363
+  L4    UK T-bill 1M                                7.792   0.0800   0.00623
+  L3    GS Sterling Liquid Reserves Fund            6.667   0.0200   0.00133
+  L1    BlackRock ICS Sterling Liquidity Fund       6.667   0.0200   0.00133
+  L2    HSBC Sterling Liquidity Fund                6.667   0.0200   0.00133
+
+  Layer 2 — Bucket-Level Aggregation:
+  Bucket                Weight%  Bucket MtM%   Contrib%
+  ----------------------------------------------------
+  Liquidity               49.08       0.2572    0.12625
+  Core                    40.92       1.7716    0.72493
+  Enhanced/ESG            10.00       1.4801    0.14801
+
+  Layer 3 — Portfolio Total:
+  Total portfolio MtM change: 0.9992%
+
+  Constraint Compliance (post-stress):
+  Constraint                                 Value        Limit   Status
+  ----------------------------------------------------------------------
+  Carry >= 4%                               4.172%      >=4.00%     PASS
+  Duration <= 1.75                          0.9991       <=1.75     PASS
+  WAM <= 2.5Y                               1.0319       <=2.50     PASS
+  WAC <= 6 (A)                              2.1572       <=6.00     PASS
+  BBB <= 7.5%                                0.00%      <=7.50%     PASS
+  Non-govt credit <= 30%                     0.00%     <=30.00%     PASS
+  Enhanced/ESG <= 20%                       10.00%     <=20.00%     PASS
+  T+1 liquid >= 35%                         72.52%     >=35.00%     PASS
+  7-day liquid >= 50%                      100.00%     >=50.00%     PASS
+  <=3M maturity >= 35%                      35.00%     >=35.00%     PASS
+  Liquidity bucket 40-50%                   49.08%       40-50%     PASS
+  Core bucket 35-45%                        40.92%       35-45%     PASS
+  Enhanced/ESG bucket 10-20%                10.00%       10-20%     PASS
+  CC-01 Unilever <= 5%                       0.00%      <=5.00%     PASS
+  CC-01 National Grid Elec T <= 5%           0.00%      <=5.00%     PASS
+  CC-01 SSE / SHET plc <= 5%                 0.00%      <=5.00%     PASS
+  CC-03 BlackRock <= 12%                     6.67%     <=12.00%     PASS
+  CC-03 HSBC GAM <= 12%                      6.67%     <=12.00%     PASS
+  CC-03 GSAM <= 12%                          6.67%     <=12.00%     PASS
+  CC-04 European Investment  <= 15%          3.91%     <=15.00%     PASS
+  CC-04 KfW <= 15%                           6.64%     <=15.00%     PASS
+  CC-04 World Bank (IBRD) <= 15%            11.57%     <=15.00%     PASS
+  CC-04 Asian Development Ba <= 15%          1.81%     <=15.00%     PASS
+  CC-04 Network Rail Infra F <= 15%          3.56%     <=15.00%     PASS
+  CC-05 Consumer Staples <= 15%              0.00%     <=15.00%     PASS
+  CC-05 Utilities <= 15%                     0.00%     <=15.00%     PASS
+  CC-05 Utilities — Renewabl <= 15%          0.00%     <=15.00%     PASS
+  CC-06 Top5 non-sov <= 20%                 20.00%     <=20.00%     PASS
+
+  >> Under Parallel rates -100bp (stress), the portfolio DOES remain within all mandatory constraints.
+
+======================================================================
+STRESS TEST: ST-03 — Bear steepener (stress)
+======================================================================
+
+  Layer 1 — Asset-Level MtM Impact:
+  ID    Name                                      Weight%     MtM%  Contrib%
+  ------------------------------------------------------------------------
+  E4    IBRD SDB 0.25% 2027                        10.000  -0.8676  -0.08676
+  C4    4.5% Treasury Gilt 2028                     4.695  -1.5930  -0.07479
+  C5    4.125% Treasury Gilt 2029                   2.563  -2.4248  -0.06215
+  C2    4.25% Treasury Gilt 2027                    5.750  -0.9676  -0.05563
+  C1    3.75% Treasury Gilt 2027                    6.644  -0.6890  -0.04577
+  C3    0.125% Treasury Gilt 2028                   3.789  -1.1322  -0.04290
+  C11   Network Rail 1.75% 2027                     3.558  -0.9943  -0.03538
+  C8    KfW 4.375% 2028                             2.836  -1.1407  -0.03235
+  C10   ADB 5.125% 2028                             1.812  -1.7326  -0.03139
+  L8    4.125% Treasury Gilt 2027                   7.530  -0.4150  -0.03125
+  C7    KfW 3.75% 2027                              3.800  -0.7524  -0.02859
+  C6    EIB 0.75% 2027                              3.906  -0.7264  -0.02837
+  C9    IBRD 0.625% 2028 (SDB)                      1.566  -1.5593  -0.02442
+  L7    0.375% Treasury Gilt 2026                   3.770  -0.2900  -0.01093
+  L5    UK T-bill 3M                                7.208  -0.1250  -0.00901
+  L6    UK T-bill 6M                                2.781  -0.2450  -0.00681
+  L4    UK T-bill 1M                                7.792  -0.0400  -0.00312
+  L3    GS Sterling Liquid Reserves Fund            6.667  -0.0100  -0.00067
+  L1    BlackRock ICS Sterling Liquidity Fund       6.667  -0.0100  -0.00067
+  L2    HSBC Sterling Liquidity Fund                6.667  -0.0100  -0.00067
+
+  Layer 2 — Bucket-Level Aggregation:
+  Bucket                Weight%  Bucket MtM%   Contrib%
+  ----------------------------------------------------
+  Liquidity               49.08      -0.1286   -0.06312
+  Core                    40.92      -1.1284   -0.46174
+  Enhanced/ESG            10.00      -0.8676   -0.08676
+
+  Layer 3 — Portfolio Total:
+  Total portfolio MtM change: -0.6116%
+
+  Constraint Compliance (post-stress):
+  Constraint                                 Value        Limit   Status
+  ----------------------------------------------------------------------
+  Carry >= 4%                               4.172%      >=4.00%     PASS
+  Duration <= 1.75                          0.9991       <=1.75     PASS
+  WAM <= 2.5Y                               1.0319       <=2.50     PASS
+  WAC <= 6 (A)                              2.1572       <=6.00     PASS
+  BBB <= 7.5%                                0.00%      <=7.50%     PASS
+  Non-govt credit <= 30%                     0.00%     <=30.00%     PASS
+  Enhanced/ESG <= 20%                       10.00%     <=20.00%     PASS
+  T+1 liquid >= 35%                         72.52%     >=35.00%     PASS
+  7-day liquid >= 50%                      100.00%     >=50.00%     PASS
+  <=3M maturity >= 35%                      35.00%     >=35.00%     PASS
+  Liquidity bucket 40-50%                   49.08%       40-50%     PASS
+  Core bucket 35-45%                        40.92%       35-45%     PASS
+  Enhanced/ESG bucket 10-20%                10.00%       10-20%     PASS
+  CC-01 Unilever <= 5%                       0.00%      <=5.00%     PASS
+  CC-01 National Grid Elec T <= 5%           0.00%      <=5.00%     PASS
+  CC-01 SSE / SHET plc <= 5%                 0.00%      <=5.00%     PASS
+  CC-03 BlackRock <= 12%                     6.67%     <=12.00%     PASS
+  CC-03 HSBC GAM <= 12%                      6.67%     <=12.00%     PASS
+  CC-03 GSAM <= 12%                          6.67%     <=12.00%     PASS
+  CC-04 European Investment  <= 15%          3.91%     <=15.00%     PASS
+  CC-04 KfW <= 15%                           6.64%     <=15.00%     PASS
+  CC-04 World Bank (IBRD) <= 15%            11.57%     <=15.00%     PASS
+  CC-04 Asian Development Ba <= 15%          1.81%     <=15.00%     PASS
+  CC-04 Network Rail Infra F <= 15%          3.56%     <=15.00%     PASS
+  CC-05 Consumer Staples <= 15%              0.00%     <=15.00%     PASS
+  CC-05 Utilities <= 15%                     0.00%     <=15.00%     PASS
+  CC-05 Utilities — Renewabl <= 15%          0.00%     <=15.00%     PASS
+  CC-06 Top5 non-sov <= 20%                 20.00%     <=20.00%     PASS
+
+  >> Under Bear steepener (stress), the portfolio DOES remain within all mandatory constraints.
+
+======================================================================
+STRESS TEST: ST-04 — IG spread +100bp (stress)
+======================================================================
+
+  Layer 1 — Asset-Level MtM Impact:
+  ID    Name                                      Weight%     MtM%  Contrib%
+  ------------------------------------------------------------------------
+  E4    IBRD SDB 0.25% 2027                        10.000  -0.1480  -0.01480
+  C11   Network Rail 1.75% 2027                     3.558  -0.1630  -0.00580
+  C8    KfW 4.375% 2028                             2.836  -0.1800  -0.00510
+  C7    KfW 3.75% 2027                              3.800  -0.1320  -0.00502
+  C6    EIB 0.75% 2027                              3.906  -0.1280  -0.00500
+  C10   ADB 5.125% 2028                             1.812  -0.2390  -0.00433
+  C9    IBRD 0.625% 2028 (SDB)                      1.566  -0.2260  -0.00354
+  L1    BlackRock ICS Sterling Liquidity Fund       6.667  -0.0000  -0.00000
+  C5    4.125% Treasury Gilt 2029                   2.563   0.0000   0.00000
+  C4    4.5% Treasury Gilt 2028                     4.695   0.0000   0.00000
+  C2    4.25% Treasury Gilt 2027                    5.750   0.0000   0.00000
+  C1    3.75% Treasury Gilt 2027                    6.644   0.0000   0.00000
+  L8    4.125% Treasury Gilt 2027                   7.530   0.0000   0.00000
+  L7    0.375% Treasury Gilt 2026                   3.770   0.0000   0.00000
+  L6    UK T-bill 6M                                2.781   0.0000   0.00000
+  L5    UK T-bill 3M                                7.208   0.0000   0.00000
+  L4    UK T-bill 1M                                7.792   0.0000   0.00000
+  L3    GS Sterling Liquid Reserves Fund            6.667  -0.0000  -0.00000
+  L2    HSBC Sterling Liquidity Fund                6.667  -0.0000  -0.00000
+  C3    0.125% Treasury Gilt 2028                   3.789   0.0000   0.00000
+
+  Layer 2 — Bucket-Level Aggregation:
+  Bucket                Weight%  Bucket MtM%   Contrib%
+  ----------------------------------------------------
+  Liquidity               49.08      -0.0000   -0.00000
+  Core                    40.92      -0.0704   -0.02879
+  Enhanced/ESG            10.00      -0.1480   -0.01480
+
+  Layer 3 — Portfolio Total:
+  Total portfolio MtM change: -0.0436%
+
+  Constraint Compliance (post-stress):
+  Constraint                                 Value        Limit   Status
+  ----------------------------------------------------------------------
+  Carry >= 4%                               4.172%      >=4.00%     PASS
+  Duration <= 1.75                          0.9991       <=1.75     PASS
+  WAM <= 2.5Y                               1.0319       <=2.50     PASS
+  WAC <= 6 (A)                              2.1572       <=6.00     PASS
+  BBB <= 7.5%                                0.00%      <=7.50%     PASS
+  Non-govt credit <= 30%                     0.00%     <=30.00%     PASS
+  Enhanced/ESG <= 20%                       10.00%     <=20.00%     PASS
+  T+1 liquid >= 35%                         72.52%     >=35.00%     PASS
+  7-day liquid >= 50%                      100.00%     >=50.00%     PASS
+  <=3M maturity >= 35%                      35.00%     >=35.00%     PASS
+  Liquidity bucket 40-50%                   49.08%       40-50%     PASS
+  Core bucket 35-45%                        40.92%       35-45%     PASS
+  Enhanced/ESG bucket 10-20%                10.00%       10-20%     PASS
+  CC-01 Unilever <= 5%                       0.00%      <=5.00%     PASS
+  CC-01 National Grid Elec T <= 5%           0.00%      <=5.00%     PASS
+  CC-01 SSE / SHET plc <= 5%                 0.00%      <=5.00%     PASS
+  CC-03 BlackRock <= 12%                     6.67%     <=12.00%     PASS
+  CC-03 HSBC GAM <= 12%                      6.67%     <=12.00%     PASS
+  CC-03 GSAM <= 12%                          6.67%     <=12.00%     PASS
+  CC-04 European Investment  <= 15%          3.91%     <=15.00%     PASS
+  CC-04 KfW <= 15%                           6.64%     <=15.00%     PASS
+  CC-04 World Bank (IBRD) <= 15%            11.57%     <=15.00%     PASS
+  CC-04 Asian Development Ba <= 15%          1.81%     <=15.00%     PASS
+  CC-04 Network Rail Infra F <= 15%          3.56%     <=15.00%     PASS
+  CC-05 Consumer Staples <= 15%              0.00%     <=15.00%     PASS
+  CC-05 Utilities <= 15%                     0.00%     <=15.00%     PASS
+  CC-05 Utilities — Renewabl <= 15%          0.00%     <=15.00%     PASS
+  CC-06 Top5 non-sov <= 20%                 20.00%     <=20.00%     PASS
+
+  >> Under IG spread +100bp (stress), the portfolio DOES remain within all mandatory constraints.
+
+======================================================================
+STRESS TEST: ST-05 — Combined adverse treasury
+======================================================================
+
+  Layer 1 — Asset-Level MtM Impact:
+  ID    Name                                      Weight%     MtM%  Contrib%
+  ------------------------------------------------------------------------
+  E4    IBRD SDB 0.25% 2027                        10.000  -1.2579  -0.12579
+  C4    4.5% Treasury Gilt 2028                     4.695  -1.7473  -0.08203
+  C2    4.25% Treasury Gilt 2027                    5.750  -1.2299  -0.07072
+  C1    3.75% Treasury Gilt 2027                    6.644  -0.9525  -0.06328
+  C5    4.125% Treasury Gilt 2029                   2.563  -2.2947  -0.05881
+  C3    0.125% Treasury Gilt 2028                   3.789  -1.3949  -0.05286
+  C11   Network Rail 1.75% 2027                     3.558  -1.3854  -0.04930
+  L8    4.125% Treasury Gilt 2027                   7.530  -0.6225  -0.04687
+  C8    KfW 4.375% 2028                             2.836  -1.5299  -0.04338
+  C7    KfW 3.75% 2027                              3.800  -1.1219  -0.04264
+  C6    EIB 0.75% 2027                              3.906  -1.0879  -0.04249
+  C10   ADB 5.125% 2028                             1.812  -2.0313  -0.03681
+  C9    IBRD 0.625% 2028 (SDB)                      1.566  -1.9208  -0.03008
+  L7    0.375% Treasury Gilt 2026                   3.770  -0.4350  -0.01640
+  L5    UK T-bill 3M                                7.208  -0.1875  -0.01351
+  L6    UK T-bill 6M                                2.781  -0.3675  -0.01022
+  L4    UK T-bill 1M                                7.792  -0.0600  -0.00468
+  L3    GS Sterling Liquid Reserves Fund            6.667  -0.0150  -0.00100
+  L1    BlackRock ICS Sterling Liquidity Fund       6.667  -0.0150  -0.00100
+  L2    HSBC Sterling Liquidity Fund                6.667  -0.0150  -0.00100
+
+  Layer 2 — Bucket-Level Aggregation:
+  Bucket                Weight%  Bucket MtM%   Contrib%
+  ----------------------------------------------------
+  Liquidity               49.08      -0.1929   -0.09468
+  Core                    40.92      -1.3989   -0.57239
+  Enhanced/ESG            10.00      -1.2579   -0.12579
+
+  Layer 3 — Portfolio Total:
+  Total portfolio MtM change: -0.7929%
+
+  Liquidity draw: 10% of pre-stress NAV
+  Liquidated: 10.00% of NAV (gross)
+  Market-impact cost: 0.0000% of NAV
+  Net proceeds: 10.00% of NAV
+  Residual NAV: 89.21% of original
+  Sold by settlement priority:
+    L1    T+0  sold 6.666%  impact 0.0bp
+    L2    T+0  sold 3.334%  impact 0.0bp
+
+  Constraint Compliance (post-stress):
+  Constraint                                 Value        Limit   Status
+  ----------------------------------------------------------------------
+  Carry >= 4%                               4.220%      >=4.00%     PASS
+  Duration <= 1.75                          1.1028       <=1.75     PASS
+  WAM <= 2.5Y                               1.1411       <=2.50     PASS
+  WAC <= 6 (A)                              2.2861       <=6.00     PASS
+  BBB <= 7.5%                                0.00%      <=7.50%     PASS
+  Non-govt credit <= 30%                     0.00%     <=30.00%     PASS
+  Enhanced/ESG <= 20%                       11.07%     <=20.00%     PASS
+  T+1 liquid >= 35%                         69.61%     >=35.00%     PASS
+  7-day liquid >= 50%                      100.00%     >=50.00%     PASS
+  <=3M maturity >= 35%                      28.00%     >=35.00%     FAIL
+  Liquidity bucket 40-50%                   43.70%       40-50%     PASS
+  Core bucket 35-45%                        45.23%       35-45%     FAIL
+  Enhanced/ESG bucket 10-20%                11.07%       10-20%     PASS
+  CC-01 Unilever <= 5%                       0.00%      <=5.00%     PASS
+  CC-01 National Grid Elec T <= 5%           0.00%      <=5.00%     PASS
+  CC-01 SSE / SHET plc <= 5%                 0.00%      <=5.00%     PASS
+  CC-03 BlackRock <= 12%                     0.00%     <=12.00%     PASS
+  CC-03 HSBC GAM <= 12%                      3.73%     <=12.00%     PASS
+  CC-03 GSAM <= 12%                          7.47%     <=12.00%     PASS
+  CC-04 European Investment  <= 15%          4.33%     <=15.00%     PASS
+  CC-04 KfW <= 15%                           7.34%     <=15.00%     PASS
+  CC-04 World Bank (IBRD) <= 15%            12.79%     <=15.00%     PASS
+  CC-04 Asian Development Ba <= 15%          1.99%     <=15.00%     PASS
+  CC-04 Network Rail Infra F <= 15%          3.93%     <=15.00%     PASS
+  CC-05 Consumer Staples <= 15%              0.00%     <=15.00%     PASS
+  CC-05 Utilities <= 15%                     0.00%     <=15.00%     PASS
+  CC-05 Utilities — Renewabl <= 15%          0.00%     <=15.00%     PASS
+  CC-06 Top5 non-sov <= 20%                 11.21%     <=20.00%     PASS
+
+  >> Under Combined adverse treasury, the portfolio DOES NOT remain within all mandatory constraints.
+
+======================================================================
+STRESS TEST: ST-06 — Downgrade / fallen angel
+======================================================================
+
+  Layer 1 — Asset-Level MtM Impact:
+  ID    Name                                      Weight%     MtM%  Contrib%
+  ------------------------------------------------------------------------
+  L1    BlackRock ICS Sterling Liquidity Fund       6.667  -0.0000  -0.00000
+  C11   Network Rail 1.75% 2027                     3.558   0.0000   0.00000
+  C10   ADB 5.125% 2028                             1.812   0.0000   0.00000
+  C9    IBRD 0.625% 2028 (SDB)                      1.566   0.0000   0.00000
+  C8    KfW 4.375% 2028                             2.836   0.0000   0.00000
+  C7    KfW 3.75% 2027                              3.800   0.0000   0.00000
+  C6    EIB 0.75% 2027                              3.906   0.0000   0.00000
+  C5    4.125% Treasury Gilt 2029                   2.563   0.0000   0.00000
+  E4    IBRD SDB 0.25% 2027                        10.000   0.0000   0.00000
+  C4    4.5% Treasury Gilt 2028                     4.695   0.0000   0.00000
+  C2    4.25% Treasury Gilt 2027                    5.750   0.0000   0.00000
+  C1    3.75% Treasury Gilt 2027                    6.644   0.0000   0.00000
+  L8    4.125% Treasury Gilt 2027                   7.530   0.0000   0.00000
+  L7    0.375% Treasury Gilt 2026                   3.770   0.0000   0.00000
+  L6    UK T-bill 6M                                2.781   0.0000   0.00000
+  L5    UK T-bill 3M                                7.208   0.0000   0.00000
+  L4    UK T-bill 1M                                7.792   0.0000   0.00000
+  L3    GS Sterling Liquid Reserves Fund            6.667  -0.0000  -0.00000
+  L2    HSBC Sterling Liquidity Fund                6.667  -0.0000  -0.00000
+  C3    0.125% Treasury Gilt 2028                   3.789   0.0000   0.00000
+
+  Layer 2 — Bucket-Level Aggregation:
+  Bucket                Weight%  Bucket MtM%   Contrib%
+  ----------------------------------------------------
+  Liquidity               49.08      -0.0000   -0.00000
+  Core                    40.92      -0.0000   -0.00000
+  Enhanced/ESG            10.00      -0.0000   -0.00000
+
+  Layer 3 — Portfolio Total:
+  Total portfolio MtM change: -0.0000%
+
+  Constraint Compliance (post-stress):
+  Constraint                                 Value        Limit   Status
+  ----------------------------------------------------------------------
+  Carry >= 4%                               4.172%      >=4.00%     PASS
+  Duration <= 1.75                          0.9991       <=1.75     PASS
+  WAM <= 2.5Y                               1.0319       <=2.50     PASS
+  WAC <= 6 (A)                              2.1572       <=6.00     PASS
+  BBB <= 7.5%                                0.00%      <=7.50%     PASS
+  Non-govt credit <= 30%                     0.00%     <=30.00%     PASS
+  Enhanced/ESG <= 20%                       10.00%     <=20.00%     PASS
+  T+1 liquid >= 35%                         72.52%     >=35.00%     PASS
+  7-day liquid >= 50%                      100.00%     >=50.00%     PASS
+  <=3M maturity >= 35%                      35.00%     >=35.00%     PASS
+  Liquidity bucket 40-50%                   49.08%       40-50%     PASS
+  Core bucket 35-45%                        40.92%       35-45%     PASS
+  Enhanced/ESG bucket 10-20%                10.00%       10-20%     PASS
+  CC-01 Unilever <= 5%                       0.00%      <=5.00%     PASS
+  CC-01 National Grid Elec T <= 5%           0.00%      <=5.00%     PASS
+  CC-01 SSE / SHET plc <= 5%                 0.00%      <=5.00%     PASS
+  CC-03 BlackRock <= 12%                     6.67%     <=12.00%     PASS
+  CC-03 HSBC GAM <= 12%                      6.67%     <=12.00%     PASS
+  CC-03 GSAM <= 12%                          6.67%     <=12.00%     PASS
+  CC-04 European Investment  <= 15%          3.91%     <=15.00%     PASS
+  CC-04 KfW <= 15%                           6.64%     <=15.00%     PASS
+  CC-04 World Bank (IBRD) <= 15%            11.57%     <=15.00%     PASS
+  CC-04 Asian Development Ba <= 15%          1.81%     <=15.00%     PASS
+  CC-04 Network Rail Infra F <= 15%          3.56%     <=15.00%     PASS
+  CC-05 Consumer Staples <= 15%              0.00%     <=15.00%     PASS
+  CC-05 Utilities <= 15%                     0.00%     <=15.00%     PASS
+  CC-05 Utilities — Renewabl <= 15%          0.00%     <=15.00%     PASS
+  CC-06 Top5 non-sov <= 20%                 20.00%     <=20.00%     PASS
+
+  >> Under Downgrade / fallen angel, the portfolio DOES remain within all mandatory constraints.
+
+================================================================================
+SECTION 9: EXPORT RESULTS
+================================================================================
+
+Writing portfolio weights to: /Users/catalpa/Downloads/UCL/0005/group_project/results_portfolio_weights.csv
+  Wrote 23 rows.
+Writing stress test results to: /Users/catalpa/Downloads/UCL/0005/group_project/results_stress_tests.csv
+  Wrote 6 rows.
+
+================================================================================
+FINAL SUMMARY
+================================================================================
+
+Metric                                  CVaR Portfolio   MinVar Portfolio
+-------------------------------------------------------------------------
+Portfolio Carry (%)                             4.172%             4.108%
+Portfolio Duration                              0.9991             1.1958
+Portfolio WAM (Y)                               1.0319             1.2503
+Wtd Avg Rating                                     AA+                 AA
+CVaR 95% (%)                                  -1.0582%           -0.6604%
+VaR 95% (%)                                   -1.0582%           -0.6604%
+Fixed / Floating (%)                   80.0 / 20.0          92.5 / 7.5   
+Liq / Core / Enh (%)                49.1/40.9/10.0         50.0/35.0/15.0
+T+1 Liquidity (%)                               72.52%             50.01%
+
+Top 5 Holdings:
+  CVaR:   E4 (10.0%)  L4 (7.8%)  L8 (7.5%)  L5 (7.2%)  L3 (6.7%)  
+  MinVar: L5 (42.5%)  C9 (15.0%)  C10 (15.0%)  E1 (5.0%)  E2 (5.0%)  
+
+Stress Test Summary:
+  Scenario                              MtM Change  All Pass?
+  ------------------------------------------------------------
+  Parallel rates +100bp (stress)          -0.9990%        YES
+  Parallel rates -100bp (stress)           0.9992%        YES
+  Bear steepener (stress)                 -0.6116%        YES
+  IG spread +100bp (stress)               -0.0436%        YES
+  Combined adverse treasury               -0.7929%         NO
+  Downgrade / fallen angel                -0.0000%        YES
+
+================================================================================
+OPTIMISATION COMPLETE
+================================================================================

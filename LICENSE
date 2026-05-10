@@ -1,0 +1,46 @@
+MIT License
+
+Copyright (c) 2026 lucianw168 (UCL IFTE0005 Group Project Team)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+DATA ATTRIBUTION
+----------------
+
+This repository includes UK yield curve data sourced from the Bank of England:
+
+  - data_OIS_daily_2026-03.xlsx  (SONIA/OIS spot curve)
+  - data_GLC_Nominal_daily_2026-03.xlsx  (UK gilt nominal spot curve)
+
+Source: Bank of England — Yield Curve statistics
+URL:    https://www.bankofengland.co.uk/statistics/yield-curves
+© Bank of England. Reproduced under the BoE terms of use for non-commercial
+academic research with attribution. The original data files are unmodified.
+
+ACADEMIC NOTICE
+---------------
+
+This work was prepared as part of the UCL MSc Finance IFTE0005 Treasury &
+Investment Management group project (academic year 2025–2026). It is published
+for transparency and reproducibility. Students, researchers, and practitioners
+are welcome to study and adapt the methodology. If you reuse this code in
+academic work, please cite appropriately and observe your institution's
+academic integrity policies.
